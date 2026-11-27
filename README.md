@@ -43,16 +43,16 @@ Restart Claude Desktop afterwards.
 
 ## Eval findings
 
-SETUP:
+**SETUP:**
 17-question set in LangSmith ('sports-assistant-eval-v3'): simple facts, list and comparison questions, two questions that should be refused, and six questions about individual players.
 Corpus: 150 Wikipedia articles, 3,568 chunks (200 words, 40-word overlap). Embeddings: text-embedding-3-small. Answers and judge: gpt-6-luna.
 
-METRICS:
+**METRICS:**
 1. 'source_hit': fraction of the expected articles that were retrieved (article-level).
 2. 'keyword_match': fraction of expected keywords found in the answer (case, accent and apostrophe-insensitive).
 3. 'judge_correct': LLM judge decides whether the answer is correct and grounded, or a correct refusal.
 
-RESULTS top-k 4 vs 8 (same questions, same index):
+**RESULTS** top-k 4 vs 8 (same questions, same index):
 
 Metrics for k=4:
 1. judge_correct = 0.88 (15/17)
@@ -64,17 +64,17 @@ Metrics for k=8:
 2. keyword_match = 0.88
 3. source_hit = 0.97
 
-WHAT HAPPENED AT k=4?
+**WHAT HAPPENED AT k=4?**
 Two questions failed outright: "Which club did Barcelona sign Neymar from?" and "Which club did Ronaldinho join Barcelona from?". The assistant answered "I don't know", while 'source_hit' was 1.00 for both: the right article was retrieved, but the sentence containing the answer was not among the 4 chunks sent to the model. The refusals were the desired behaviour (no guessing), but they were still failures. Raising k to 8 fixed both (judge 17/17). This is consistent with the answer sentence ranking between 5th and 8th for these queries.
 
-SCORER ARTIFACTS:
+**SCORER ARTIFACTS:**
 The remaining 'keyword_match' gap is mostly wording, not wrong answers. "Which country is Serena Williams from?" was answered "the United States" (expected keyword "american"), and for Johan Cruyff the answer was "the Netherlands" (expected "dutch"). A synonym list per question would remove this class of error. An earlier version of the scorer also failed a correct refusal because of a curly apostrophe; normalising quotes and accents fixed it.
 
-METRIC LIMITATION:
+**METRIC LIMITATION:**
 'source_hit' is article-level, so it scored 1.00 on both failed questions. It cannot detect that the answer chunk was missed. A chunk-level check (does any retrieved chunk contain the expected answer?) would have caught them. 'source_hit' also stayed at 0.97 in both runs: the MSN question retrieved only one of the two articles I expected, while its answer was judged correct, so my expected-sources list for that
 question may be too strict.
 
-LIMITATIONS:
+**LIMITATIONS:**
 1. 17 questions is a small set: one question moves a score by about 6 points.
 2. One run per setting; model outputs vary between runs.
 3. k was chosen after seeing failures on this same set, so the improvement is likely optimistic. A held-out question set would be the proper check.
