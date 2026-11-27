@@ -25,16 +25,20 @@ python eval.py              # scores the test set; see results in LangSmith
   1. 'search_sports_kb(query, k)': returns the top chunks and their sources (the calling model writes the answer).
   2. 'ask_sports_kb(question)': returns a full grounded answer plus sources.
 
-Check it with 'python test_mcp.py'. To use it from Claude Desktop, add this to 'claude_desktop_config.json'
-(adjust the paths; use the venv's python):
+Check it with python test_mcp.py. To use it from Claude Desktop, add the following configuration to claude_desktop_config.json (adjust the paths to your project; use the virtual environment's Python):
+
+json
 {
   "mcpServers": {
     "sports-kb": {
       "command": "C:\\Projects\\sports-rag-assistant\\venv\\Scripts\\python.exe",
-      "args": ["C:\\Projects\\sports-rag-assistant\\mcp_server.py"]
+      "args": [
+        "C:\\Projects\\sports-rag-assistant\\mcp_server.py"
+      ]
     }
   }
 }
+
 Restart Claude Desktop afterwards.
 
 ## Design notes
