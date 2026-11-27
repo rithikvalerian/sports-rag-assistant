@@ -5,12 +5,14 @@ Q&A over Wikipedia articles on football and tennis: FastAPI + OpenAI embeddings 
 ## Setup
 pip install -r requirements.txt
 
-## sample .env format:
+### Sample `.env` format
+```env
 OPENAI_API_KEY=paste-your-openai-key-here
 LANGSMITH_API_KEY=paste-your-langsmith-key-here
 LANGSMITH_TRACING=true
 LANGSMITH_AGENT_ID=rag-study-assistant
 LANGSMITH_AGENT_ENVIRONMENT=development
+```
 
 ## Run
 python fetch_sources.py     # downloads sample articles into ./data
